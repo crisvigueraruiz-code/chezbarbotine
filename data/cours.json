@@ -1,0 +1,34 @@
+{
+  "cours": [
+    {
+      "title": "Initiation",
+      "description": "Une séance de 2h30 pour découvrir le modelage ou le tournage. Matériel, cuisson et émaillage inclus.",
+      "price": "60 €",
+      "note": "",
+      "statut": "dispo",
+      "actif": true,
+      "image": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=600",
+      "link": ""
+    },
+    {
+      "title": "Cours annuel",
+      "description": "33 séances de 2h30, en tournage ou en modelage. Accès aux ateliers libres inclus. Paiement en 3 fois possible.",
+      "price": "750 €",
+      "note": "+ adhésion annuelle obligatoire (20 €)",
+      "statut": "dispo",
+      "actif": true,
+      "image": "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?q=80&w=600",
+      "link": ""
+    },
+    {
+      "title": "Stage intensif",
+      "description": "5 séances de 3h sur une semaine pour approfondir une technique.",
+      "price": "280 €",
+      "note": "",
+      "statut": "dispo",
+      "actif": true,
+      "image": "https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?q=80&w=600",
+      "link": ""
+    }
+  ]
+}

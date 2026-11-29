@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de confidentialité | Chez Barbotine</title>
+    <meta name="description" content="Comment le site de l'association Chez Barbotine traite vos données personnelles.">
+    <meta name="theme-color" content="#F4F1EB">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23B4795E'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23F4F1EB' font-family='Georgia,serif'%3EB%3C/text%3E%3C/svg%3E">
+    <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <meta name="robots" content="noindex, follow">
+    <script>
+(function (d) {
+    var h = d.documentElement; h.classList.add('js');
+    try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('rm');
+        if (!h.classList.contains('rm')) {
+            if (!sessionStorage.getItem('seen')) { h.classList.add('first-visit'); sessionStorage.setItem('seen', '1'); }
+            if (sessionStorage.getItem('curtain') === '1') { h.classList.add('curtain-in'); sessionStorage.removeItem('curtain'); }
+        }
+    } catch (e) {}
+    setTimeout(function () { h.classList.add('safe'); }, 6000);
+})(document);
+</script>
+</head>
+<body>
+    <div class="transition-curtain" id="curtain" aria-hidden="true"><div class="curtain-text">CHEZ BARBOTINE</div></div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-text" id="cursor-text"></span></div>
+
+    <a href="#main" class="skip-link">Aller au contenu</a>
+
+    <header class="site-header on-light">
+        <a href="index.html" class="brand page-link" aria-label="Chez Barbotine, accueil">CHEZ BARBOTINE</a>
+        <nav class="main-nav" aria-label="Navigation principale">
+            <ul>
+                <li><a href="index.html#atelier" class="page-link">L'Atelier</a></li>
+                <li><a href="index.html#cours" class="page-link">Les Cours</a></li>
+                <li><a href="galerie.html" class="page-link">Galerie</a></li>
+                <li><a href="index.html#contact" class="page-link">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="https://www.helloasso.com/associations/chez-barbotine" class="btn-header" data-helloasso target="_blank" rel="noopener">Adhérer<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html#atelier" class="page-link">L'Atelier</a>
+        <a href="index.html#cours" class="page-link">Les Cours</a>
+        <a href="galerie.html" class="page-link">Galerie</a>
+        <a href="index.html#contact" class="page-link">Contact</a>
+        <a href="https://www.helloasso.com/associations/chez-barbotine" class="btn-header" data-helloasso target="_blank" rel="noopener">Adhérer</a>
+    </div>
+
+    <main id="main" class="page-main legal">
+        <h1 class="page-title" style="font-size: clamp(2.6rem, 6vw, 4.5rem);">Politique de confidentialité</h1>
+
+        <!-- Texte rédigé à partir des fonctionnalités actuelles du site : à faire valider par l'association. -->
+        <h2>Qui est responsable ?</h2>
+        <p>Association Chez Barbotine, 12 rue Adrien Ducourt, 33600 Pessac &mdash; <a href="mailto:chebarbotine@gmail.com">chebarbotine@gmail.com</a>.</p>
+
+        <h2>Quelles données ?</h2>
+        <p>Ce site n'a pas de formulaire et ne crée pas de compte. Si vous nous écrivez par e-mail, nous utilisons votre adresse et votre message uniquement pour vous répondre, et les conservons le temps nécessaire au traitement de votre demande.</p>
+        <p>Le site n'utilise ni cookie publicitaire ni outil de mesure d'audience. Il garde seulement, le temps de votre visite, quelques préférences d'affichage dans votre navigateur (par exemple : animation d'accueil déjà vue, annonce fermée).</p>
+
+        <h2>Hébergement et journaux techniques</h2>
+        <p>Le site est hébergé par Vercel Inc. (États-Unis), qui peut enregistrer des données techniques de connexion (adresse IP, date, page demandée) pour assurer la sécurité et le fonctionnement du service.</p>
+
+        <h2>Services tiers</h2>
+        <ul>
+            <li>Les polices et les scripts du site sont hébergés sur le site lui-même.</li>
+            <li>Certaines photographies sont chargées depuis le service Unsplash tant qu'elles ne sont pas remplacées par celles de l'atelier.</li>
+            <li>Les adhésions et réservations se font sur HelloAsso, et le compte Instagram est hébergé par Instagram : ces services appliquent leur propre politique de confidentialité.</li>
+        </ul>
+
+        <h2>Vos droits</h2>
+        <p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à <a href="mailto:chebarbotine@gmail.com">chebarbotine@gmail.com</a>. Vous pouvez aussi introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <h2 class="footer-title reveal-up">Rejoignez l'aventure.</h2>
+        <a href="mailto:chebarbotine@gmail.com" class="footer-email" data-email data-email-text>chebarbotine@gmail.com</a>
+        <p class="footer-cta"><a href="https://www.helloasso.com/associations/chez-barbotine" data-helloasso target="_blank" rel="noopener">Adhérer à l'association<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a></p>
+        <div class="footer-grid">
+            <span>&copy; 2026 Chez Barbotine</span>
+            <div>
+                <a href="https://www.instagram.com/chezbarbotine/" data-instagram target="_blank" rel="noopener">Instagram<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+                <a href="mentions-legales.html" class="page-link">Mentions légales</a>
+                <a href="politique-confidentialite.html" class="page-link">Confidentialité</a>
+            </div>
+            <span>Pessac &middot; France</span>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

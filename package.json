@@ -1,0 +1,7 @@
+{
+  "name": "chezbarbotine",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site de l'association Chez Barbotine (Pessac) : site statique + passerelle de connexion pour l'espace gestion.",
+  "engines": { "node": ">=18" }
+}

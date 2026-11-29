@@ -1,0 +1,94 @@
+# Espace de gestion de Chez Barbotine (Decap CMS)
+# À MODIFIER : remplacer TU_USUARIO par le nom d'utilisateur (ou d'organisation) GitHub propriétaire du dépôt.
+backend:
+  name: github
+  repo: TU_USUARIO/chezbarboutine
+  branch: main
+  auth_endpoint: api/auth   # passerelle de connexion hébergée sur Vercel (dossier api/)
+
+locale: fr
+publish_mode: simple
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  # ------------------------------------------------------------------
+  - name: "reglages"
+    label: "Accueil & contact"
+    files:
+      - name: "site"
+        label: "Textes de l'accueil, coordonnées, annonce"
+        file: "data/site.json"
+        fields:
+          - label: "Annonce (petit bandeau en bas de l'écran)"
+            name: "annonce"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Afficher l'annonce", name: "afficher", widget: "boolean", default: false, hint: "Cochez pour la montrer, décochez pour la retirer." }
+              - { label: "Texte", name: "texte", widget: "string", required: false, hint: "Une phrase courte. Ex. : « Stage de décembre complet, prochaine session en février. »" }
+          - label: "Titre de la page d'accueil"
+            name: "hero"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Ligne 1", name: "ligne1", widget: "string", default: "L'art de la terre," }
+              - { label: "Ligne 2 (en italique)", name: "ligne2", widget: "string", default: "un partage." }
+              - { label: "Sous-titre", name: "sous_titre", widget: "string", default: "Atelier associatif à Pessac" }
+          - label: "Coordonnées et liens"
+            name: "contact"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "E-mail de l'association", name: "email", widget: "string", pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Entrez une adresse e-mail valide"] }
+              - { label: "Page Instagram", name: "instagram", widget: "string", hint: "Adresse complète, commençant par https://" }
+              - { label: "Adhésion et réservation (HelloAsso)", name: "adhesion", widget: "string", hint: "Adresse complète, commençant par https://" }
+
+  # ------------------------------------------------------------------
+  - name: "cours"
+    label: "Cours & ateliers"
+    files:
+      - name: "liste_cours"
+        label: "Liste des cours, stages et tarifs"
+        file: "data/cours.json"
+        fields:
+          - label: "Cours"
+            name: "cours"
+            widget: "list"
+            label_singular: "cours"
+            summary: "{{fields.title}} — {{fields.price}}"
+            hint: "Glissez les lignes pour changer l'ordre d'affichage sur le site."
+            fields:
+              - { label: "Nom", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text", hint: "2 phrases maximum : durée, ce qui est inclus." }
+              - { label: "Prix", name: "price", widget: "string", hint: "Ex. : 60 €" }
+              - { label: "Précision (facultatif)", name: "note", widget: "string", required: false, hint: "Ex. : + adhésion annuelle obligatoire (20 €)" }
+              - label: "Disponibilité"
+                name: "statut"
+                widget: "select"
+                default: "dispo"
+                options:
+                  - { label: "Places disponibles (bouton Réserver)", value: "dispo" }
+                  - { label: "Complet", value: "complet" }
+                  - { label: "Bientôt (les visiteurs vous écrivent)", value: "bientot" }
+              - { label: "Afficher sur le site", name: "actif", widget: "boolean", default: true, hint: "Décochez pour masquer sans supprimer (ex. cours terminé)." }
+              - { label: "Photo (facultatif)", name: "image", widget: "image", required: false, hint: "Apparaît quand la souris survole le cours. Format paysage ou portrait, moins de 500 Ko." }
+              - { label: "Lien de réservation (facultatif)", name: "link", widget: "string", required: false, hint: "Laissez vide pour utiliser le lien HelloAsso de l'association." }
+
+  # ------------------------------------------------------------------
+  - name: "galerie"
+    label: "Galerie photos"
+    files:
+      - name: "photos"
+        label: "Photos de la galerie"
+        file: "data/galerie.json"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            label_singular: "photo"
+            summary: "{{fields.legende}}"
+            hint: "Glissez pour réordonner. Conseil : images de 1600 px de large maximum, moins de 500 Ko."
+            fields:
+              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "Légende", name: "legende", widget: "string", required: false, hint: "Décrit la pièce pour les personnes qui ne voient pas l'image. Ex. : « Bol en grès émaillé bleu »." }

@@ -1,0 +1,16 @@
+{
+  "annonce": {
+    "afficher": false,
+    "texte": ""
+  },
+  "hero": {
+    "ligne1": "L'art de la terre,",
+    "ligne2": "un partage.",
+    "sous_titre": "Atelier associatif à Pessac"
+  },
+  "contact": {
+    "email": "chebarbotine@gmail.com",
+    "instagram": "https://www.instagram.com/chezbarbotine/",
+    "adhesion": "https://www.helloasso.com/associations/chez-barbotine"
+  }
+}
