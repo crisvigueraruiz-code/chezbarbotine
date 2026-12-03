@@ -1,7 +1,0 @@
-{
-  "photos": [
-    { "image": "https://images.unsplash.com/photo-1578749556935-ef3893eb8f8f?q=80&w=1200&auto=format&fit=crop", "legende": "La terre brute" },
-    { "image": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=1200&auto=format&fit=crop", "legende": "Le tournage" },
-    { "image": "https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?q=80&w=1200&auto=format&fit=crop", "legende": "La cuisson" }
-  ]
-}
