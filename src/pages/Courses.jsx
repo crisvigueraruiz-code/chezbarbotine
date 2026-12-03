@@ -34,9 +34,12 @@ export default function Courses() {
 
     const precioFinal = calcularPrecioFinal(curso.precio);
     const stripe = window.Stripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+
+    // Configuración para Europa/Francia: payment methods SEPA-friendly
     const result = await stripe.redirectToCheckout({
       lineItems: [{ price_data: { currency: 'eur', product_data: { name: curso.nombre, description: descuento ? `Descuento ${descuento}%` : ''}, unit_amount: precioFinal * 100 }, quantity: 1 }],
       mode: 'payment',
+      payment_method_types: ['card', 'sepa_debit'],
       success_url: window.location.origin + '?success=true',
       cancel_url: window.location.origin + '?canceled=true',
     });
