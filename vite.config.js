@@ -22,4 +22,24 @@ export default defineConfig({
     },
   })],
   base: '/',
+  build: {
+    // Code splitting optimizations
+    target: 'es2022',
+    minify: 'esbuild',
+    cssMinimizer: 'cssnano',
+    // Asset optimization
+    assetsInlineLimit: 4000,
+    // Source map control
+    sourcemap: 'hidden',
+    // Rollup options for better chunking
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          firebase: ['firebase', 'firebase-admin'],
+          stripe: ['stripe'],
+        }
+      }
+    }
+  }
 });

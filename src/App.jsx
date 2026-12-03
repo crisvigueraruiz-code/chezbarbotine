@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import BrowserRouter as Router, Routes, Route from 'react-router-dom';
 import Home from './pages/Home';
 import Courses from './pages/Courses';
 import Gallery from './pages/Gallery';
@@ -6,6 +6,7 @@ import Events from './pages/Events';
 import Login from './pages/Login';
 import Registro from './pages/Registro';
 import AdminDashboard from './admin/Dashboard';
+import Perfil from './pages/Perfil';
 import { FirebaseProvider } from './context/FirebaseContext';
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/admin/*" element={<AdminDashboard />} />
+          <Route path="/perfil" element={<Perfil />} />
         </Routes>
       </Router>
     </FirebaseProvider>

@@ -33,13 +33,93 @@ const eventsData = [
   }
 ];
 
+// Calendar component
+const CalendarView = ({ events }) => {
+  const [month, setMonth] = useState(new Date());
+
+  const monthNames = [
+    'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+    'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+  ];
+
+  const currentMonthEvents = events.filter(event => {
+    const eventDate = new Date(event.date);
+    return eventDate.getMonth() === month.getMonth() &&
+      eventDate.getFullYear() === month.getFullYear();
+  });
+
+  return (
+    <div className="mb-8">
+      <div className="mb-2 flex items-center gap-2">
+        <button
+          onClick={() => setMonth(new Date(new Date().setMonth(month.getMonth() - 1)))}
+          className="text-primary hover:text-primary/90 transition-colors text-sm"
+          >
+            ← Anterior
+          </button>
+          <span className="text-lg font-medium">
+            {monthNames[month.getMonth()]} {month.getFullYear()}
+          </span>
+          <button
+            onClick={() => setMonth(new Date(new Date().setMonth(month.getMonth() + 1)))}
+            className="text-primary hover:text-primary/90 transition-colors text-sm"
+          >
+            Siguiente →
+          </button>
+        </button>
+      </div>
+
+      <div className="grid grid-cols-7 text-xs font-bold text-gray-500 mb-2">
+        <div>Lun</div>
+        <div>Mar</div>
+        <div>Mié</div>
+        <div>Jue</div>
+        <div>Vie</div>
+        <div>Sáb</div>
+        <div>Dom</div>
+      </div>
+
+      <div className="grid grid-cols-7 gap-1">
+        {[...Array(42)].map((_, i) => {
+          const day = i - (new Date(month.getFullYear(), month.getMonth()).getDay() || 0) + 1;
+          const date = new Date(month.getFullYear(), month.getMonth(), day);
+          const event = events.find(e => new Date(e.date).getTime() === date.getTime());
+
+          if (day > 0 && day <= 31 && date.getMonth() === month.getMonth()) {
+            return (
+              <div
+                key={day}
+                className={`border rounded px-1 py-1 text-center text-${
+                  event ? 'primary' : 'gray-500'
+                } ${day === new Date().getDate() &&
+                month.getMonth() === new Date().getMonth()
+                  ? 'bg-primary/10'
+                  : ''} ${!event ? 'cursor-default' : 'cursor-pointer hover:text-primary'}`}
+                onClick={event && (
+                  () => alert(
+                    `Evento: ${event.title}\n${event.date} ${event.time}\n${event.description}`
+                  )
+                )}
+              >
+                {day > 0 ? day : ''}
+              </div>
+            );
+          }
+          return null;
+        })}
+      </div>
+    </div>
+  );
+};
+
 export default function Events() {
   // Configuración SEO para la página de eventos
   useSEO({
     title: 'Próximos Eventos - Chez Barbotine',
-    description: 'Consulta los próximos eventos y talleres de la asociación Chez Barbinite. Talleres de cerámica, noches de poesía y conferencias artísticas.',
+    description: 'Consulta los próximos eventos y talleres de la asociación Chez Barbotine. Talleres de cerámica, noches de poesía y conferencias artísticas.',
     keywords: 'eventos, talleres, cerámica, poesía, conferencias, asociación, cultural',
     image: 'https://images.unsplash.com/photo-1511512578031-e6c19b8211b7?w=1200&h=630&fit=crop',
+    type: 'events',
   });
 
   const [formSent, setFormSent] = useState(false);
@@ -136,8 +216,11 @@ export default function Events() {
         </form>
       </div>
 
-      {/* Lista de eventos */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Calendar view */}
+      <CalendarView events={eventsData} />
+
+      {/* Lista de eventos (vista lista) */}
+      <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {eventsData.map((event) => (
           <motion.div
             key={event.id}

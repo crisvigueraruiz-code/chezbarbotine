@@ -18,6 +18,7 @@ export default function Login() {
     description: 'Accede a tu cuenta de la asociación Chez Barbotine. Inicia sesión con tu email y contraseña.',
     keywords: 'login, acceso, asociación, cuenta, email',
     image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&h=600&fit=crop',
+    type: 'login',
   });
 
   const handleExito = () => {
