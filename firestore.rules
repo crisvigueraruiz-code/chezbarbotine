@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Mismos correos/dominio que VITE_ADMIN_EMAILS / VITE_ADMIN_DOMAIN. Exige correo verificado.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && (request.auth.token.email in ['CORREO-ADMIN@EXEMPLE.FR']
+            // || request.auth.token.email.matches('.*@asociacion[.]org')   // ← para admitir un dominio entero
+           );
+    }
+    function signedIn() { return request.auth != null; }
+    function owns(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow create: if owns(uid)
+        && request.resource.data.keys().hasOnly(['nom', 'email', 'createdAt'])
+        && request.resource.data.nom is string && request.resource.data.nom.size() < 100;
+      allow read: if owns(uid) || isAdmin();
+      allow update: if isAdmin()
+        || (owns(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nom', 'prefs']));
+      allow delete: if isAdmin() || owns(uid);
+    }
+
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['nom', 'email', 'message', 'lu', 'createdAt'])
+        && request.resource.data.lu == false
+        && request.resource.data.nom is string && request.resource.data.nom.size() > 0 && request.resource.data.nom.size() < 100
+        && request.resource.data.email is string && request.resource.data.email.size() < 200
+        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() < 3000;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /newsletter/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'consent', 'createdAt'])
+        && request.resource.data.consent == true
+        && request.resource.data.email is string && request.resource.data.email.size() < 200;
+      allow read, delete: if isAdmin();
+    }
+
+    match /photos/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+      match /comments/{cid} {
+        allow read: if true;
+        allow create: if signedIn() && request.auth.token.email_verified == true
+          && request.resource.data.keys().hasOnly(['uid', 'nom', 'texte', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.texte is string && request.resource.data.texte.size() > 0 && request.resource.data.texte.size() <= 500;
+        allow delete: if isAdmin() || owns(resource.data.uid);
+      }
+    }
+
+    match /courses/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /faq/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    match /events/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    // Códigos: se pueden consultar uno a uno (get) estando conectado, pero no listarlos.
+    match /promos/{code} {
+      allow get: if signedIn();
+      allow list, write: if isAdmin();
+    }
+
+    match /inscriptions/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'nom', 'coursId', 'titre', 'prixBase', 'promo', 'prixFinal', 'statut', 'attente', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.statut == 'en attente'
+        // El precio debe coincidir con el del curso y no puede ser negativo ni superior; el código debe existir y estar activo.
+        && exists(/databases/$(database)/documents/courses/$(request.resource.data.coursId))
+        && request.resource.data.prixBase == get(/databases/$(database)/documents/courses/$(request.resource.data.coursId)).data.prix
+        && (request.resource.data.prixFinal == null
+            || (request.resource.data.prixFinal is number && request.resource.data.prixFinal >= 0 && request.resource.data.prixFinal <= request.resource.data.prixBase))
+        && (request.resource.data.promo == null
+            || get(/databases/$(database)/documents/promos/$(request.resource.data.promo)).data.actif == true);
+      allow read: if owns(resource.data.uid) || isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (owns(resource.data.uid) && resource.data.statut == 'en attente');
+    }
+
+    match /payments/{id} {
+      allow read: if owns(resource.data.uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}
